@@ -1,7 +1,5 @@
 
 [Database Picture](https://dbdiagram.io/d/6200174085022f4ee548241d)
-
-
 ```
 Table Users {
   id integer [primary key]
@@ -24,12 +22,12 @@ Table Reviews {
   updatedAt timestamp
 }
 
-Table Business {
+Table Businesses {
   id integer [primary key]
   title varchar [not null, unique]
   ownerId integer [not null]
   description text [not null]
-  address varchar
+  webAddress varchar
   city varchar
   state varchar
   zipCode varchar
@@ -37,21 +35,42 @@ Table Business {
   longitude decimal
   imgs array
   businessTypeId int
+  amenitiesId int
+  phoneNumber varchar
   createdAt timestamp
   updatedAt timestamp
 }
 
-Table BusinessType{
+Table BusinessTypes {
   id integer [primary key]
   name string 
 }
+Table Amenities {
+  id integer [primary key]
+  reservations boolean
+  takeout boolean
+  delivery boolean
+  staffWearsMasks boolean
+  vegetarianOptions boolean
+  streetParking boolean
+  acceptsCreditCards boolean
+  veganOptions boolean
+  masksRequired boolean
+  noisy boolean
+  selfService boolean
+  BYOB boolean  
+}
 
-Ref: Business.ownerId > Users.id
+Ref: Businesses.ownerId > Users.id
 Ref: Reviews.userId > Users.id
+Ref: Businesses.amenitiesId - Amenities.id
 
 // Ref: "GroupOfCollections"."userId" - "Users"."id"
 
-Ref: Reviews.businessId > Business.id
+Ref: Reviews.businessId > Businesses.id
 
-Ref: Business.businessTypeId > BusinessType.id
-```
+Ref: Businesses.businessTypeId > BusinessTypes.id
+
+
+
+Ref: "BusinessTypes"."id" < "BusinessTypes"."name"
