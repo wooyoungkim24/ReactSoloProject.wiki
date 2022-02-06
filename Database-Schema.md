@@ -8,6 +8,7 @@ Table Users {
   email email [not null, unique]
   hashedPassword string [not null]
   userName string [unique, not null]
+  businessOwner boolean
   createdAt timestamp
   updatedAt timestamp
 }
